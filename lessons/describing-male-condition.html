@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Describing Male Condition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1C1B;
+  --slate:#2E4A52;
+  --slate-lo:#5C7B84;
+  --comb:#A8202C;
+  --paper:#E7E8E4;
+  --paper-2:#D8DAD4;
+  --line:#B9BDB6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+.rail{position:fixed;top:0;left:0;right:0;height:5px;background:var(--paper-2);z-index:50}
+.rail span{display:block;height:100%;background:var(--comb);transition:width .35s ease}
+.hud{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;gap:1.5rem;
+  padding:.9rem clamp(1rem,4vw,3.5rem);
+  border-top:1px solid var(--line);
+  background:var(--paper);
+  font-family:"IBM Plex Mono",monospace;font-size:.95rem;
+  letter-spacing:.06em;color:var(--slate-lo);
+}
+.nav{display:flex;gap:.45rem}
+.nav button{
+  font-family:"IBM Plex Mono",monospace;font-size:1rem;
+  border:1px solid var(--line);background:transparent;color:var(--slate);
+  padding:.35rem .85rem;cursor:pointer;border-radius:2px;
+}
+.nav button:hover{background:var(--slate);color:var(--paper);border-color:var(--slate)}
+.nav button:focus-visible{outline:2px solid var(--comb);outline-offset:2px}
+
+.deck{height:100%;position:relative}
+.slide{
+  position:absolute;inset:0;
+  padding:clamp(2rem,5vh,3.5rem) clamp(1rem,4vw,3.5rem) 5rem;
+  overflow-y:auto;
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .slide{transition:none;transform:none}
+  .rail span{transition:none}
+}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:1rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--comb);
+  margin-bottom:.8rem;
+}
+h1{
+  font-family:"Oswald",sans-serif;font-weight:700;
+  font-size:clamp(2.8rem,8vw,5.6rem);line-height:.97;
+  letter-spacing:-.01em;text-transform:uppercase;
+}
+h2{
+  font-family:"Oswald",sans-serif;font-weight:600;
+  font-size:clamp(2rem,4.8vw,3.4rem);line-height:1.04;
+  text-transform:uppercase;margin-bottom:1.1rem;
+}
+h3{
+  font-family:"Oswald",sans-serif;font-weight:600;font-size:1.3rem;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--slate);
+  margin-bottom:.8rem;
+}
+p{max-width:56ch;line-height:1.5;margin-bottom:1rem;font-size:clamp(1.15rem,1.9vw,1.5rem)}
+.lede{font-size:clamp(1.35rem,2.4vw,1.95rem);color:var(--slate);line-height:1.35}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+.scale{margin:1.8rem 0 1.2rem;max-width:1000px}
+.scale-bar{display:flex;height:20px;border:1px solid var(--ink)}
+.scale-bar i{flex:1;border-right:1px solid var(--ink)}
+.scale-bar i:last-child{border-right:0}
+.scale-ends{
+  display:flex;justify-content:space-between;
+  font-family:"IBM Plex Mono",monospace;font-size:1.05rem;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--slate);
+  margin-bottom:.5rem;
+}
+
+.terms{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0;max-width:1000px}
+.term{
+  font-family:"IBM Plex Mono",monospace;font-size:1.2rem;
+  border:1px solid var(--line);background:transparent;
+  padding:.6rem 1rem;cursor:pointer;border-radius:2px;
+  color:var(--ink);transition:background .15s,color .15s,border-color .15s;
+}
+.term:hover{border-color:var(--slate)}
+.term:focus-visible{outline:2px solid var(--comb);outline-offset:2px}
+.term.flipped{background:var(--slate);color:var(--paper);border-color:var(--slate)}
+
+.shapes{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0}
+.shape{flex:1 1 150px;max-width:215px;text-align:center}
+.shape svg{width:100%;height:auto;display:block}
+.shape .n{font-family:"Oswald",sans-serif;font-weight:700;font-size:2.1rem;color:var(--comb);line-height:1}
+.shape .nm{font-family:"IBM Plex Mono",monospace;font-size:1.05rem;margin-top:.25rem}
+.shape .ag{font-family:"IBM Plex Mono",monospace;font-size:.9rem;color:var(--slate-lo)}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:1150px;margin-top:1.4rem}
+.card{border-top:3px solid var(--ink);padding-top:1rem}
+.card p{font-size:1.2rem;margin-bottom:.7rem}
+ul{list-style:none;max-width:56ch}
+li{padding-left:1.3rem;position:relative;margin-bottom:.65rem;line-height:1.45;font-size:1.2rem}
+li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:2px;background:var(--comb)}
+
+.attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;max-width:1050px;margin:1.5rem 0}
+.attr{border:1px solid var(--line);padding:.9rem 1rem;border-radius:2px}
+.attr b{display:block;font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;font-size:1.15rem;letter-spacing:.04em}
+.attr span{font-family:"IBM Plex Mono",monospace;font-size:.98rem;color:var(--slate-lo)}
+
+.ask{
+  border:1px solid var(--comb);border-left-width:5px;
+  padding:1.1rem 1.3rem;max-width:60ch;margin:1.5rem 0;
+  background:rgba(168,32,44,.05);
+}
+.ask h3{color:var(--comb)}
+.ask p{font-size:1.25rem;margin-bottom:0}
+
+.frame{font-family:"IBM Plex Mono",monospace;font-size:1.3rem;line-height:2;color:var(--ink)}
+.title-wrap{display:flex;flex-direction:column;justify-content:center;min-height:72%}
+.fig{
+  font-family:"IBM Plex Mono",monospace;font-size:1rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate-lo);border:1px solid var(--line);
+  padding:.3rem .7rem;display:inline-block;margin-bottom:1rem;
+}
+</style>
+</head>
+<body>
+
+<div class="rail"><span id="rail"></span></div>
+
+<div class="deck" id="deck">
+
+<!-- 0 -->
+<section class="slide on">
+  <div class="title-wrap">
+    <div class="eyebrow">Ross Parent Stock Handbook 2023 &middot; Section 5</div>
+    <h1>Describing<br>male condition</h1>
+    <p class="lede" style="margin-top:1.4rem">Not <span class="mono">good</span> / <span class="mono">bad</span>.<br>English for describing things that sit <em>somewhere on a scale</em>.</p>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="eyebrow">01</div>
+  <h2>The parts you touch</h2>
+  <p>Say each one in English. Then click to check the Portuguese.</p>
+  <div class="terms" id="anatomy"></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="eyebrow">02</div>
+  <h2>Fleshing: five shapes</h2>
+  <p>Breast condition is scored <span class="mono">1&ndash;5</span> using two letters. The shape <em>is</em> the vocabulary.</p>
+
+  <div class="shapes">
+    <div class="shape">
+      <svg viewBox="0 0 100 78" aria-label="Sunken V cross-section"><path d="M8 10 Q30 34 50 66 Q70 34 92 10" fill="none" stroke="#1A1C1B" stroke-width="3.5"/><line x1="50" y1="66" x2="50" y2="74" stroke="#A8202C" stroke-width="3.5"/></svg>
+      <div class="n">1</div><div class="nm">Sunken V</div><div class="ag">never in flock</div>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 100 78" aria-label="Standard V cross-section"><path d="M10 10 L50 64 L90 10" fill="none" stroke="#1A1C1B" stroke-width="3.5"/><line x1="50" y1="64" x2="50" y2="74" stroke="#A8202C" stroke-width="3.5"/></svg>
+      <div class="n">2</div><div class="nm">Standard V</div><div class="ag">20&ndash;30 wk</div>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 100 78" aria-label="Standard U cross-section"><path d="M16 10 Q16 62 50 62 Q84 62 84 10" fill="none" stroke="#1A1C1B" stroke-width="3.5"/><line x1="50" y1="62" x2="50" y2="72" stroke="#A8202C" stroke-width="3.5"/></svg>
+      <div class="n">3</div><div class="nm">Standard U</div><div class="ag">30&ndash;50 wk</div>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 100 78" aria-label="Wide U cross-section"><path d="M8 10 Q8 60 50 60 Q92 60 92 10" fill="none" stroke="#1A1C1B" stroke-width="3.5"/></svg>
+      <div class="n">4</div><div class="nm">Wide U</div><div class="ag">&gt;50 wk</div>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 100 78" aria-label="Dimpled U cross-section"><path d="M6 10 Q6 58 30 58 Q50 58 50 46 Q50 58 70 58 Q94 58 94 10" fill="none" stroke="#1A1C1B" stroke-width="3.5"/></svg>
+      <div class="n">5</div><div class="nm">Dimpled U</div><div class="ag">never in flock</div>
+    </div>
+  </div>
+
+  <div class="scale">
+    <div class="scale-ends"><span>under-fleshed</span><span>over-fleshed</span></div>
+    <div class="scale-bar" style="background:linear-gradient(90deg,#E5B4A6,#C97F72,#A8202C,#C97F72,#E5B4A6)">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <p>Both ends are wrong. The middle is the target &mdash; so these adjectives are not opposites of each other. They are <em>distances from correct</em>.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="eyebrow">03</div>
+  <h2>How firm?</h2>
+  <p>Four words for muscle tone. Click to check the Portuguese.</p>
+  <div class="terms" id="firm"></div>
+
+  <div class="scale" style="max-width:820px">
+    <div class="scale-ends"><span>very firm</span><span>soft</span></div>
+    <div class="scale-bar" style="background:linear-gradient(90deg,#2E4A52,#5C7B84,#9AAFB4,#D8DAD4)">
+      <i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+
+  <p>It should feel like a steak that is <span class="mono">well done</span>.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="eyebrow">04</div>
+  <h2>Two birds, same weight</h2>
+  <span class="fig">Figure 73</span>
+  <p>Same age. Same body weight. Different condition. Fill the gaps:</p>
+
+  <div class="cols">
+    <div class="card">
+      <h3>Build the sentence</h3>
+      <p class="frame">The bird on the left is ___er and ___er,<br>the bird on the right is ___er and ___er,<br>but their body weight is the same.</p>
+      <p style="margin-top:.9rem">Choose from: <span class="mono">short &middot; tall &middot; broad &middot; lean</span></p>
+    </div>
+    <div class="card">
+      <h3>Now make it stronger</h3>
+      <ul>
+        <li>Use <em>than</em>: <span class="mono">shorter and broader than the bird on the right</span></li>
+        <li>Add a hedge: <span class="mono">slightly &middot; markedly &middot; considerably</span></li>
+        <li>Add the consequence: <span class="mono">&hellip;so they would need different feed levels</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ask">
+    <h3>True or false?</h3>
+    <p>A well-feathered male is a good male.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="eyebrow">05</div>
+  <h2>Assess a male in 60 seconds</h2>
+  <p>Describe one bird out loud. Use all six.</p>
+
+  <div class="attrs">
+    <div class="attr"><b>Body weight</b><span>on / below / above target</span></div>
+    <div class="attr"><b>Body condition</b><span>score 1&ndash;5 + firmness</span></div>
+    <div class="attr"><b>Legs and feet</b><span>straight / bent &middot; abrasions</span></div>
+    <div class="attr"><b>Face color</b><span>pale &rarr; intense red</span></div>
+    <div class="attr"><b>Vent condition</b><span>moist / dry &middot; feather wear</span></div>
+    <div class="attr"><b>Alertness</b><span>alert &amp; active / hiding</span></div>
+  </div>
+
+  <h3 style="margin-top:2rem">Then finish with a recommendation</h3>
+  <p class="frame" style="font-size:1.25rem">I'd remove him.<br>He should be considered for removal.<br>This male must be removed.</p>
+  <p style="margin-top:.8rem">Which one would you write to a customer?</p>
+</section>
+
+</div>
+
+<div class="hud">
+  <div class="nav">
+    <button id="prev" aria-label="Previous slide">&larr;</button>
+    <button id="next" aria-label="Next slide">&rarr;</button>
+  </div>
+  <div class="mono"><span id="cur">1</span> / <span id="tot">6</span></div>
+</div>
+
+<script>
+const ANATOMY = [
+  ["keel bone","quilha / esterno"],
+  ["breast","peito"],
+  ["shank","canela / tarso"],
+  ["comb","crista"],
+  ["wattle","barbela"],
+  ["footpad","coxim plantar"],
+  ["vent","cloaca"],
+  ["litter","cama"]
+];
+const FIRM = [
+  ["very firm","muito firme"],
+  ["firm","firme"],
+  ["medium-firm","perdendo tônus"],
+  ["soft","mole"]
+];
+
+function build(id, pairs){
+  const host = document.getElementById(id);
+  pairs.forEach(([en,pt])=>{
+    const b = document.createElement("button");
+    b.className = "term";
+    b.type = "button";
+    b.textContent = en;
+    b.addEventListener("click", ()=>{
+      const on = b.classList.toggle("flipped");
+      b.textContent = on ? pt : en;
+    });
+    host.appendChild(b);
+  });
+}
+build("anatomy", ANATOMY);
+build("firm", FIRM);
+
+const slides = [...document.querySelectorAll(".slide")];
+let i = 0;
+document.getElementById("tot").textContent = slides.length;
+
+function show(n){
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle("on", k === i));
+  document.getElementById("cur").textContent = i + 1;
+  document.getElementById("rail").style.width = ((i + 1) / slides.length * 100) + "%";
+  slides[i].scrollTop = 0;
+}
+document.getElementById("next").addEventListener("click", () => show(i + 1));
+document.getElementById("prev").addEventListener("click", () => show(i - 1));
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "PageDown") show(i + 1);
+  if (e.key === "ArrowLeft"  || e.key === "PageUp")   show(i - 1);
+  if (e.key === "Home") show(0);
+  if (e.key === "End")  show(slides.length - 1);
+});
+show(0);
+</script>
+</body>
+</html>

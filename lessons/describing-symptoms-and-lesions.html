@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Describing Symptoms and Lesions</title>
+<style>
+  :root{
+    --navy:#0f1f3d;
+    --navy-deep:#0a1730;
+    --blue:#3a6ea5;
+    --blue-light:#e8f0f8;
+    --gold:#c9a227;
+    --gold-soft:#e6d38f;
+    --paper:#fbfaf7;
+    --ink:#182338;
+    --ink-soft:#4a5568;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:"Segoe UI", Georgia, "Helvetica Neue", Arial, sans-serif;
+    background:var(--navy-deep);
+    color:var(--ink);
+    overflow:hidden;
+  }
+  .deck{
+    position:relative;
+    width:100%;
+    height:100vh;
+  }
+  .slide{
+    position:absolute;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    padding:6vh 9vw;
+    background:var(--paper);
+  }
+  .slide.active{display:flex;}
+  .slide.dark{
+    background:var(--navy);
+    color:#f4f2ea;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:1.05rem;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:1.2rem;
+  }
+  h1{
+    font-size:3.4rem;
+    color:var(--navy);
+    font-weight:700;
+    line-height:1.15;
+    margin-bottom:0.6rem;
+  }
+  .slide.dark h1{color:#fff;}
+  h2{
+    font-size:2.5rem;
+    color:var(--navy);
+    font-weight:700;
+    margin-bottom:1.4rem;
+    border-bottom:3px solid var(--gold);
+    padding-bottom:0.5rem;
+    display:inline-block;
+  }
+  .slide.dark h2{color:#fff;}
+  .subtitle{
+    font-size:1.6rem;
+    color:var(--blue);
+    font-weight:500;
+    margin-bottom:2rem;
+  }
+  .slide.dark .subtitle{color:var(--gold-soft);}
+  p{
+    font-size:1.5rem;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:56ch;
+  }
+  .slide.dark p{color:#dfe3ee;}
+  .cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3rem;
+    width:100%;
+    margin-top:1rem;
+  }
+  .group{
+    background:var(--blue-light);
+    border-left:5px solid var(--blue);
+    border-radius:6px;
+    padding:1.6rem 1.8rem;
+  }
+  .group h3{
+    font-size:1.4rem;
+    color:var(--navy);
+    margin-bottom:0.8rem;
+    font-weight:700;
+  }
+  .group ul{
+    list-style:none;
+  }
+  .group li{
+    font-size:1.3rem;
+    color:var(--ink);
+    padding:0.35rem 0;
+    line-height:1.4;
+  }
+  .group li strong{color:var(--blue);}
+  .patterns{
+    width:100%;
+    margin-top:1rem;
+  }
+  .pattern{
+    font-size:1.6rem;
+    color:var(--navy);
+    background:#fff;
+    border:2px solid var(--gold-soft);
+    border-radius:8px;
+    padding:1.1rem 1.6rem;
+    margin-bottom:1.1rem;
+    font-style:italic;
+  }
+  .pattern span{
+    color:var(--blue);
+    font-weight:700;
+    font-style:normal;
+  }
+  .case-box{
+    background:#fff;
+    border:2px solid var(--blue);
+    border-radius:10px;
+    padding:2rem 2.4rem;
+    max-width:70ch;
+    margin-top:1rem;
+  }
+  .case-box h3{
+    font-size:1.5rem;
+    color:var(--navy);
+    margin-bottom:1rem;
+  }
+  .case-box ul{
+    list-style:none;
+  }
+  .case-box li{
+    font-size:1.35rem;
+    color:var(--ink-soft);
+    padding:0.3rem 0;
+  }
+  .case-box li::before{
+    content:"– ";
+    color:var(--gold);
+    font-weight:700;
+  }
+  .prompt{
+    margin-top:1.6rem;
+    font-size:1.5rem;
+    color:var(--navy);
+    font-weight:600;
+  }
+  .two-cases{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2.5rem;
+    width:100%;
+    margin-top:1rem;
+  }
+  .case-card{
+    background:#fff;
+    border-radius:10px;
+    padding:1.6rem 1.8rem;
+    border-top:6px solid var(--blue);
+  }
+  .case-card.b{border-top-color:var(--gold);}
+  .case-card h4{
+    font-size:1.35rem;
+    color:var(--navy);
+    margin-bottom:0.8rem;
+  }
+  .case-card li{
+    font-size:1.2rem;
+    color:var(--ink-soft);
+    list-style:none;
+    padding:0.25rem 0;
+  }
+  .case-card li::before{
+    content:"– ";
+    color:var(--blue);
+  }
+  .case-card.b li::before{color:var(--gold);}
+  .goals{
+    list-style:none;
+    margin-top:1rem;
+  }
+  .goals li{
+    font-size:1.55rem;
+    color:var(--ink);
+    padding:0.6rem 0;
+    padding-left:2.2rem;
+    position:relative;
+  }
+  .goals li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:1rem;
+    width:10px;
+    height:10px;
+    background:var(--gold);
+    border-radius:50%;
+  }
+  .counter{
+    position:fixed;
+    bottom:2rem;
+    right:2.5rem;
+    font-size:1.1rem;
+    color:var(--navy);
+    font-weight:600;
+    letter-spacing:0.05em;
+    z-index:10;
+  }
+  .slide.dark ~ .counter{color:#fff;}
+  #counter-fixed{
+    position:fixed;
+    bottom:2rem;
+    right:2.5rem;
+    font-size:1.1rem;
+    font-weight:600;
+    letter-spacing:0.05em;
+    color:var(--navy);
+    background:rgba(255,255,255,0.85);
+    padding:0.3rem 0.9rem;
+    border-radius:20px;
+    z-index:20;
+  }
+  .nav-btn{
+    position:fixed;
+    top:50%;
+    transform:translateY(-50%);
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    font-size:1.5rem;
+    cursor:pointer;
+    z-index:20;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0.85;
+    transition:opacity 0.15s ease;
+  }
+  .nav-btn:hover{opacity:1;}
+  #prev-btn{left:2rem;}
+  #next-btn{right:2rem;}
+  .accent-line{
+    width:70px;
+    height:5px;
+    background:var(--gold);
+    margin-bottom:1.6rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <div class="slide dark active">
+    <div class="eyebrow">Clinical English for Poultry Veterinarians</div>
+    <h1>Describing Symptoms and Lesions</h1>
+    <p class="subtitle">Vocabulary and structures for clinical description in English</p>
+  </div>
+
+  <div class="slide">
+    <div class="eyebrow">Today's Focus</div>
+    <h2>What You Will Practice</h2>
+    <ul class="goals">
+      <li>Vocabulary for describing a bird's general condition and behavior</li>
+      <li>Vocabulary for respiratory signs, skin, feathers, and necropsy findings</li>
+      <li>Sentence patterns used to present a clinical case in English</li>
+      <li>Comparing two cases by severity</li>
+    </ul>
+  </div>
+
+  <div class="slide">
+    <div class="eyebrow">Vocabulary — Group 1</div>
+    <h2>General Condition & Behavior</h2>
+    <div class="cols">
+      <div class="group">
+        <h3>Signs of illness</h3>
+        <ul>
+          <li><strong>lethargic</strong> — lacking energy, slow to move</li>
+          <li><strong>listless</strong> — showing no interest or energy</li>
+          <li><strong>depressed</strong> — dull, withdrawn in appearance</li>
+          <li><strong>recumbent</strong> — unable to stand, lying down</li>
+          <li><strong>weak</strong> — lacking physical strength</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Signs of health</h3>
+        <ul>
+          <li><strong>alert</strong> — awake and responsive</li>
+          <li><strong>bright</strong> — lively, clear-eyed</li>
+          <li><strong>active</strong> — moving normally, engaged</li>
+          <li><strong>well-hydrated</strong> — showing no signs of dehydration</li>
+          <li><strong>thrifty</strong> — growing and developing normally</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="eyebrow">Vocabulary — Group 2</div>
+    <h2>Respiratory Signs & Discharge</h2>
+    <div class="cols">
+      <div class="group">
+        <h3>Breathing</h3>
+        <ul>
+          <li><strong>labored breathing</strong> — visible effort to breathe</li>
+          <li><strong>gasping</strong> — struggling for air</li>
+          <li><strong>rales</strong> — abnormal rattling sounds</li>
+          <li><strong>open-mouth breathing</strong></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Discharge & Swelling</h3>
+        <ul>
+          <li><strong>nasal discharge</strong> — fluid from the nostrils</li>
+          <li><strong>ocular discharge</strong> — fluid from the eyes</li>
+          <li><strong>swollen sinuses</strong></li>
+          <li><strong>watery eyes</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="eyebrow">Vocabulary — Group 3</div>
+    <h2>Skin, Feathers & Extremities</h2>
+    <div class="cols">
+      <div class="group">
+        <h3>Appearance</h3>
+        <ul>
+          <li><strong>ruffled feathers</strong> — feathers standing up, untidy</li>
+          <li><strong>pale comb</strong> — lighter than normal color</li>
+          <li><strong>cyanotic comb</strong> — bluish-purple in color</li>
+          <li><strong>discolored</strong> — abnormal in color</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Swelling & Shape</h3>
+        <ul>
+          <li><strong>swollen wattles</strong></li>
+          <li><strong>distended abdomen</strong> — visibly enlarged, stretched</li>
+          <li><strong>curled toes</strong></li>
+          <li><strong>lame</strong> — unable to walk normally</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="eyebrow">Vocabulary — Group 4</div>
+    <h2>Necropsy Findings</h2>
+    <div class="cols">
+      <div class="group">
+        <h3>Tissue changes</h3>
+        <ul>
+          <li><strong>hemorrhagic</strong> — showing bleeding</li>
+          <li><strong>congested</strong> — filled with excess blood</li>
+          <li><strong>enlarged</strong> — larger than normal size</li>
+          <li><strong>mottled</strong> — marked with patches of color</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Inflammation & Damage</h3>
+        <ul>
+          <li><strong>necrotic</strong> — dead tissue</li>
+          <li><strong>inflamed</strong> — red, swollen, irritated</li>
+          <li><strong>edema</strong> — fluid accumulation, swelling</li>
+          <li><strong>exudate</strong> — fluid released from tissue</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="eyebrow">Structure</div>
+    <h2>Useful Sentence Patterns</h2>
+    <div class="patterns">
+      <div class="pattern">The bird <span>presents with</span> labored breathing and a swollen abdomen.</div>
+      <div class="pattern">On necropsy, the liver <span>appeared</span> enlarged and mottled.</div>
+      <div class="pattern">The flock <span>shows signs of</span> lethargy and ruffled feathers.</div>
+      <div class="pattern">Compared to healthy birds, this one <span>displays</span> a pale, cyanotic comb.</div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="eyebrow">Practice — Case A</div>
+    <h2>Describe This Case</h2>
+    <div class="case-box">
+      <h3>Clinical notes (in Portuguese, for reference)</h3>
+      <ul>
+        <li>Ave apática, penas eriçadas</li>
+        <li>Crista pálida, respiração ofegante</li>
+        <li>Necropsia: fígado aumentado e com manchas</li>
+      </ul>
+      <p class="prompt">Now describe this case out loud in English, using full sentences.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="eyebrow">Practice — Comparing Cases</div>
+    <h2>Case A vs. Case B</h2>
+    <div class="two-cases">
+      <div class="case-card">
+        <h4>Case A</h4>
+        <li>Mildly lethargic</li>
+        <li>Slightly pale comb</li>
+        <li>Normal breathing</li>
+      </div>
+      <div class="case-card b">
+        <h4>Case B</h4>
+        <li>Recumbent, unresponsive</li>
+        <li>Cyanotic comb</li>
+        <li>Labored, open-mouth breathing</li>
+      </div>
+    </div>
+    <p class="prompt">Compare Case A and Case B using comparatives and superlatives.<br>Example: "Case B is more severe than Case A because…"</p>
+  </div>
+
+  <div class="slide dark">
+    <div class="accent-line"></div>
+    <div class="eyebrow">Your Turn</div>
+    <h2 style="color:#fff;border-color:var(--gold);">Describe a Real Case</h2>
+    <p>Think of a case you have seen this week at the farm. Describe the bird's condition, the signs you observed, and any necropsy findings — in English.</p>
+  </div>
+
+</div>
+
+<div id="counter-fixed">1 / 10</div>
+<button id="prev-btn" class="nav-btn" aria-label="Previous slide">&#8249;</button>
+<button id="next-btn" class="nav-btn" aria-label="Next slide">&#8250;</button>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter-fixed');
+  let current = 0;
+
+  function showSlide(i){
+    slides[current].classList.remove('active');
+    current = (i + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+  }
+
+  document.getElementById('next-btn').addEventListener('click', () => showSlide(current + 1));
+  document.getElementById('prev-btn').addEventListener('click', () => showSlide(current - 1));
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'ArrowRight' || e.key === ' '){ showSlide(current + 1); }
+    if(e.key === 'ArrowLeft'){ showSlide(current - 1); }
+  });
+</script>
+
+</body>
+</html>
