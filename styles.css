@@ -243,3 +243,28 @@
   .editorial-home .hero-portrait figcaption span { display: block; margin: .2rem 0 0; }
   .editorial-home .hero-foot { flex-wrap: wrap; gap: .4rem .8rem; font-size: .68rem; }
 }
+
+/* Align story copy with the photograph and tighten the lesson introduction. */
+@media (min-width: 901px) {
+  .story-section { padding-block: 5rem; }
+  .story-grid { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: clamp(2.5rem,4vw,4rem); align-items: start; }
+  .story-grid .story-copy { margin-top: clamp(9rem,12vw,12rem); max-width: 35rem; }
+  .story-grid .story-copy p { margin-bottom: 1rem; }
+  .story-grid .story-signoff { margin-top: 1.5rem; }
+  .teaching-section { padding-block: 5rem; }
+  .teaching-intro { grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: clamp(2.5rem,4vw,4rem); margin-bottom: 2rem; }
+  .teaching-intro h2 { font-size: clamp(3rem,4vw,4.2rem); line-height: 1.04; max-width: 13ch; }
+  .teaching-intro > div:last-child { padding-top: 1.9rem; }
+  .lesson-card { min-height: 285px; }
+}
+@media (max-width: 900px) {
+  .story-grid .story-copy { margin-top: 0; }
+  .teaching-intro h2 { font-size: clamp(2.8rem,6vw,4rem); line-height: 1.08; }
+}
+@media (max-width: 680px) {
+  .story-section,.teaching-section { padding-block: 3.5rem; }
+  .story-grid { gap: 1.5rem; }
+  .teaching-intro { margin-bottom: 1.5rem; }
+  .teaching-intro h2 { font-size: clamp(2.7rem,11vw,3.7rem); }
+}
+
